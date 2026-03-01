@@ -1,0 +1,313 @@
+/* Basic resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    height: 100%;
+    font-family: 'Poppins', 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+}
+
+:root {
+    /* Light colors */
+    --soft-sky: #E0F2FE;
+    --lavender: #F3E8FF;
+    --mint-green: #D1FAE5;
+    --peach: #FFE4E6;
+    --lemon: #FEF9C3;
+    --indigo: #6366F1;
+    --text: #333;
+    --bg: #fafafa;
+    --card-bg: rgba(255,255,255,0.6);
+    --shadow: rgba(0,0,0,0.1);
+}
+
+body.dark {
+    --bg: #1f1f2e;
+    --text: #eee;
+    --card-bg: rgba(30,30,40,0.5);
+    --shadow: rgba(0,0,0,0.5);
+}
+
+/* Theme toggle */
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+.switch input {display:none;}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--soft-sky);
+    border-radius: 34px;
+    transition: .4s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background: var(--indigo);
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--soft-sky), var(--lavender));
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.animated-heading {
+    font-size: 4rem;
+    background: linear-gradient(90deg, var(--indigo), var(--peach));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+.cta-btn {
+    margin-top: 24px;
+    padding: 16px 32px;
+    font-size: 1.2rem;
+    border: none;
+    background: var(--indigo);
+    color: white;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+.cta-btn:hover {
+    transform: scale(1.05);
+}
+.typing {
+    margin-top: 12px;
+    font-size: 1.6rem;
+    min-height: 2rem;
+}
+
+/* Cards & sections */
+section {
+    padding: 60px 20px;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.4rem;
+    position: relative;
+}
+
+/* Learning zone tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.tab-button {
+    padding: 12px 24px;
+    border: none;
+    background: var(--card-bg);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: background .3s;
+}
+.tab-button.active,
+.tab-button:hover {
+    background: var(--indigo);
+    color: white;
+}
+.tab-content {
+    max-width: 800px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 16px var(--shadow);
+}
+.try-btn {
+    margin-top: 16px;
+    padding: 10px 20px;
+    background: var(--mint-green);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+
+/* Editor section */
+.code-editor {
+    height: 600px; /* increased height for larger editor */
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 8px 16px var(--shadow);
+    margin: auto;
+    max-width: 1000px; /* allow wider editor */
+    width: 100%;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* additional controls inside editor area */
+.editor-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.editor-controls select, .editor-controls input[type="number"] {
+    padding: 6px 8px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--shadow);
+    width: 160px;
+}
+
+.editor-controls label {
+    font-weight: 600;
+}.analysis-result {
+    margin-top: 16px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    background: var(--card-bg);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.analysis-explanation {
+    margin-top: 8px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    background: var(--mint-green);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    font-size: 0.95rem;
+}
+
+/* CodeMirror adjustments */
+.CodeMirror {
+    font-family: monospace;
+    font-size: 0.9rem;
+    /* height set via script for flexibility */
+}
+
+/* Micro animations */
+@keyframes float {
+    0%,100% {transform: translateY(0px);} 
+    50% {transform: translateY(-8px);} 
+}
+button {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Particle/Blob placeholders */
+.hero-bg::before,
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--mint-green);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: blob 12s infinite;
+}
+@keyframes blob {
+    0%,100% {border-radius:50% 50% 50% 50%;}
+    33% {border-radius:60% 40% 60% 40%;}
+    66% {border-radius:40% 60% 40% 60%;}
+}
+
+/* toast notifications */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    background: var(--indigo);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 24px;
+    opacity: 0;
+    transition: all .3s;
+    z-index: 1000;
+}
+.toast.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+
+/* error avatar & heatmap overlay */
+.error-avatar {
+    position: absolute;
+    right: 40px;
+    bottom: 60px;
+    width: 120px;
+    height: 120px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    box-shadow: 0 8px 16px var(--shadow);
+    display: none; /* shown when error occurs */
+}
+.debug-heatmap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* heatmap line indicators (placeholder) */
+.heatline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    opacity: 0.6;
+}
+.heatline.syntax {background: rgba(255,0,0,0.7);} /* red */
+.heatline.logic {background: rgba(255,165,0,0.7);} /* orange */
+.heatline.warning {background: rgba(0,128,255,0.7);} /* blue */
+

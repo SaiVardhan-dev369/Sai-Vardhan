@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bishops.ai</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.9/codemirror.min.css" integrity="sha512-4fIyyJY4I+PQ/9Iho1v/6d0YepBxNyb3jBqTtnZaA4H0tMgTtFhP87zgv/diDNdFApftQSCsDkTGTaMSn3qctA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- dark/light toggle -->
+    <div class="theme-toggle">
+        <label class="switch">
+            <input type="checkbox" id="modeSwitch">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <!-- Hero section -->
+    <header class="hero">
+        <div class="hero-bg">
+            <!-- floating blobs / particles will be added via CSS/JS -->
+        </div>
+        <div class="hero-content">
+            <h1 class="animated-heading">Bishops.ai 🚀</h1>
+            <p class="typing" data-phrases='["Debug with confidence.","Learn like a pro.","Fix errors smarter."]'></p>
+            <button class="cta-btn">Start Your Debug Journey</button>
+        </div>
+    </header>
+
+    <!-- Learning zone tabs -->
+    <section class="learning-zone">
+        <h2 class="section-title">Learning Zone</h2>
+        <div class="tabs">
+            <button class="tab-button active" data-target="syntax">Syntax Errors</button>
+            <button class="tab-button" data-target="logical">Logical Errors</button>
+            <button class="tab-button" data-target="runtime">Runtime Errors</button>
+            <button class="tab-button" data-target="memory">Memory Issues</button>
+        </div>
+        <div class="tab-content" id="syntax">
+            <h3>Syntax Errors</h3>
+            <p>Short explanation about syntax mistakes...</p>
+            <div class="example">Animated example here</div>
+            <button class="try-btn">Try it yourself</button>
+        </div>
+        <div class="tab-content" id="logical" style="display:none;">
+            <h3>Logical Errors</h3>
+            <p>Short explanation about logic bugs...</p>
+            <div class="example">Animated example here</div>
+            <button class="try-btn">Try it yourself</button>
+        </div>
+        <div class="tab-content" id="runtime" style="display:none;">
+            <h3>Runtime Errors</h3>
+            <p>Short explanation about runtime crashes...</p>
+            <div class="example">Animated example here</div>
+            <button class="try-btn">Try it yourself</button>
+        </div>
+        <div class="tab-content" id="memory" style="display:none;">
+            <h3>Memory Issues</h3>
+            <p>Short explanation about memory leaks and overflows...</p>
+            <div class="example">Animated example here</div>
+            <button class="try-btn">Try it yourself</button>
+        </div>
+    </section>
+
+
+    <!-- Placeholder for code editor and analysis UI -->
+    <section class="editor-section">
+        <h2 class="section-title">Debug Editor</h2>
+        <!-- simple textarea for code input (could be replaced by a full editor later) -->
+        <textarea id="code-input" class="code-editor" placeholder="// type your code here...">// console.log('hello');</textarea>
+        <div class="editor-controls">
+            <label for="lang-select">Language:</label>
+            <select id="lang-select">
+                <!-- dynamically filled by script -->
+            </select>
+            <button id="analyze-btn" class="try-btn">Analyze Code</button>
+        </div>
+        <div id="analysis-result" class="analysis-result"></div>
+        <div id="analysis-explanation" class="analysis-explanation"></div>
+
+        <!-- AI Error Avatar placeholder -->
+        <div id="error-avatar" class="error-avatar">
+            <!-- animated character will pop in when errors detected -->
+        </div>
+        <!-- heatmap overlay placeholder -->
+        <div id="debug-heatmap" class="debug-heatmap"></div>
+    </section>
+
+    <!-- scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-+phdcg/wPdcdAUaeqAWOn+rcGPDoxT6rZ1/9uMuz8iTRyGpi9lJt2WhDNO1iez/x2kqsUgG//b2h++5UQFER3w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- CodeMirror core and modes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.9/codemirror.min.js" integrity="sha512-sv7Gim1I7lgXySdqB0dv2xeyes03s2pM7kKSuyiQdY0BMBBE0zAcWSIi5XV0xSfhT7elTT9Ew6BpfsN0Vzw7Vg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.9/mode/javascript/javascript.min.js" integrity="sha512-6Xut3Bv+QmD7wovJxIYz1J4QFvE3pW+DSuS3cN+7kgHxPbNpYh82x1o/zThBuRP0/wj0JYYJ1g6YNDkZut2Gdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.9/mode/clike/clike.min.js" integrity="sha512-4pEpr32ZqvHD1TAl3OvjcdBw6J0gCFlcCJDkqQC1z20f7CAcx6c6PaRVYBHQKb8kxl2CrhUWIhQnsyFjekgZ7g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.9/mode/python/python.min.js" integrity="sha512-CkG3HQh4JdMPd5vG2t7p5s6wtXgkd0INeLse+fQ7aaNREi3b7RJt3ICRW48IaMfPBkGwV+8qg+jiPxgv0nw0DA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="script.js"></script>
+</body>
+</html>
